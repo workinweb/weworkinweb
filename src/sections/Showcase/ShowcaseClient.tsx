@@ -58,6 +58,7 @@ export default function ShowcaseClient({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={t("showcase.search.placeholder")}
+            aria-label={t("showcase.search.placeholder") as string}
             className="w-full pl-12 text-foreground pr-4 py-3 rounded-xl bg-white dark:bg-slate-800 shadow-lg focus:ring-2 focus:ring-orange-500 outline-none"
           />
         </div>
@@ -93,6 +94,11 @@ export default function ShowcaseClient({
         </div>
       </div>
 
+      {filteredTemplates.length === 0 ? (
+        <p className="py-16 text-center text-slate-600 dark:text-slate-300">
+          {t("showcase.empty")}
+        </p>
+      ) : (
       <AnimatePresence mode="wait">
         <motion.div
           key={`${activeCategory}-${searchTerm}-${currentPage}`}
@@ -149,7 +155,9 @@ export default function ShowcaseClient({
           ))}
         </motion.div>
       </AnimatePresence>
+      )}
 
+      {totalPages > 1 && (
       <div className="flex justify-center items-center mt-12 gap-2">
         <button
           onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
@@ -188,6 +196,7 @@ export default function ShowcaseClient({
           <ChevronRight className="w-6 h-6" />
         </button>
       </div>
+      )}
 
       <style>{`
         .scrollbar-thin::-webkit-scrollbar {

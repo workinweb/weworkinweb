@@ -21,7 +21,7 @@ export default function Members({ lang }: { lang: "en" | "es" }) {
       quote: t("members.daniel.quote"),
       name: t("members.daniel.name"),
       designation: t("members.daniel.designation"),
-      src: "https://placehold.co/48",
+      src: "",
     },
     {
       quote: t("members.yasel.quote"),
@@ -33,7 +33,7 @@ export default function Members({ lang }: { lang: "en" | "es" }) {
 
   return (
     <div className="bg-gradient-to-br from-slate-50 to-orange-50 dark:from-slate-900 dark:to-slate-800">
-      <AnimatedTestimonials testimonials={testimonials} />
+      <AnimatedTestimonials testimonials={testimonials} lang={lang} />
     </div>
   );
 }

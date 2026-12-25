@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import LottieReact from "../../components/ui/LottieReact";
+import { lotties } from "../../data/lotties";
 import { Rocket, Zap, Building2 } from "lucide-react";
 import { useTranslations } from "../../i18n/translations";
 
@@ -8,39 +9,25 @@ const journeyStages = [
   {
     id: "basic",
     icon: <Rocket className="w-8 h-8" />,
-    style: {
-      height: "350px",
-      width: "350px",
-    },
-    lottie:
-      "https://lottie.host/21b104f4-9720-4630-9653-e551329d0eec/BCO3cj1I1k.json",
+    lottie: lotties.pricingBasic,
   },
   {
     id: "growth",
     icon: <Zap className="w-8 h-8" />,
-    style: {
-      height: "400px",
-      width: "400px",
-    },
-    lottie:
-      "https://lottie.host/e6e61e65-9928-4491-9024-83ea3d8277d3/SBpHNXbJzR.json",
+    lottie: lotties.pricingGrowth,
   },
   {
     id: "custom",
     icon: <Building2 className="w-8 h-8" />,
-    lottie:
-      "https://lottie.host/49345e90-9a9a-4f64-a793-c92114a6e092/L1FzpS7B7A.json",
-    style: {
-      height: "350px",
-      width: "350px",
-    },
+    lottie: lotties.pricingCustom,
   },
-];
+] as const;
 
 export default function WebDevJourneyPricing({ lang }: { lang: "en" | "es" }) {
   const t = useTranslations(lang);
-  const [selectedStage, setSelectedStage] = useState(journeyStages[0].id);
-  const [showWithDesign, setShowWithDesign] = useState(false);
+  const [selectedStage, setSelectedStage] = useState<(typeof journeyStages)[number]["id"]>(
+    journeyStages[0].id
+  );
 
   return (
     <section
@@ -63,16 +50,19 @@ export default function WebDevJourneyPricing({ lang }: { lang: "en" | "es" }) {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
+        <div className="grid md:grid-cols-3 gap-8 mb-12" role="tablist" aria-label={t("pricing.title") as string}>
           {journeyStages.map((stage) => (
             <motion.button
               key={stage.id}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`glass-card cursor-pointer p-6 ${
+              type="button"
+              role="tab"
+              aria-selected={selectedStage === stage.id}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={`glass-card cursor-pointer p-6 text-left ${
                 selectedStage === stage.id
-                  ? "border-orange-500/50 dark:border-orange-500/50 text-left"
-                  : "text-left"
+                  ? "border-orange-500 ring-2 ring-orange-500/30"
+                  : ""
               }`}
               onClick={() => setSelectedStage(stage.id)}
             >
@@ -160,8 +150,11 @@ export default function WebDevJourneyPricing({ lang }: { lang: "en" | "es" }) {
                         </ul>
                       </div>
                     </div>
-                    <div className="flex items-center justify-center">
-                      <LottieReact src={stage.lottie} style={{ ...stage.style }} />
+                    <div className="mt-8 flex items-center justify-center md:mt-0">
+                      <LottieReact
+                        src={stage.lottie}
+                        className="h-64 w-64 md:h-80 md:w-80"
+                      />
                     </div>
                   </div>
                 )

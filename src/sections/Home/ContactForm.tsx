@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import LottieReact from "../../components/ui/LottieReact";
 import { useState } from "react";
 import GlassCard from "../../components/Cards/GlassCard";
+import { lotties } from "../../data/lotties";
 import { useTranslations } from "../../i18n/translations";
 import {
   MessageSquare,
@@ -145,7 +146,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
 
             <div className="flex justify-center mb-6">
               <LottieReact
-                src="https://assets8.lottiefiles.com/packages/lf20_u25cckyh.json"
+                src={lotties.contact}
                 className="w-full max-w-[200px]"
                 style={{ height: "150px" }}
               />
@@ -228,7 +229,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <GlassCard className="p-8 relative overflow-hidden">
+            <GlassCard hover={false} className="relative overflow-hidden p-8">
               <div className="absolute -top-10 -right-10 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl" />
               <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl" />
 
@@ -260,6 +261,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
@@ -270,7 +272,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                       errors.name
                         ? "border-red-500"
                         : "border-slate-300 dark:border-slate-600"
-                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500`}
+                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500`}
                   />
                   {errors.name && (
                     <p
@@ -288,11 +290,14 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                     htmlFor="email"
                     className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
                   >
-                    {t("contact.form.email.label")}
+                    {t("contact.form.email.label")}{" "}
+                    <span aria-hidden="true">*</span>
                   </label>
                   <input
                     type="email"
                     id="email"
+                    name="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     required
@@ -303,7 +308,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                       errors.email
                         ? "border-red-500"
                         : "border-slate-300 dark:border-slate-600"
-                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500`}
+                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500`}
                   />
                   {errors.email && (
                     <p
@@ -321,10 +326,12 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                     htmlFor="project"
                     className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
                   >
-                    {t("contact.form.project.label")}
+                    {t("contact.form.project.label")}{" "}
+                    <span aria-hidden="true">*</span>
                   </label>
                   <textarea
                     id="project"
+                    name="project"
                     rows={4}
                     value={formData.project}
                     onChange={handleChange}
@@ -338,7 +345,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                       errors.project
                         ? "border-red-500"
                         : "border-slate-300 dark:border-slate-600"
-                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500`}
+                    } bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500`}
                     placeholder={
                       t("contact.form.project.placeholder") as string
                     }
@@ -362,6 +369,7 @@ export default function ContactForm({ lang }: { lang: "en" | "es" }) {
                   <motion.p
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
+                    role="status"
                     className={`text-center mt-4 py-3 px-4 rounded-lg font-medium ${
                       status === t("contact.form.error")
                         ? "bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400"

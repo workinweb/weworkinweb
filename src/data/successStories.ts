@@ -15,19 +15,9 @@ export const successStories = [
     href: "https://thefloridaclinicsaesthetics.com/",
   },
   {
-    slug: "ez2chart",
-    src: "/success-stories/ez2chart/logo.png",
-    href: "https://www.ez2chart.com/",
-  },
-  {
     slug: "kindly-hearts",
     src: "/success-stories/kindly-hearts/og-image.png",
     href: "https://www.kindlyheartshomecare.com/",
-  },
-  {
-    slug: "snappy-kit",
-    src: "/success-stories/snappy-kit.png",
-    href: "https://snappy-kit.com/",
   },
 ] as const;
 

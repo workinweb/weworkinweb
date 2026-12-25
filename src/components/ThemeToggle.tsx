@@ -1,34 +1,53 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
+function getPreferredTheme() {
+  const stored = localStorage.getItem("theme");
+  if (stored === "dark" || stored === "light") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
+  const [isSpanish, setIsSpanish] = useState(false);
 
   useEffect(() => {
-    const isDarkStored = localStorage.getItem("theme") === "dark";
-    setIsDark(isDarkStored);
-    document.documentElement.classList.toggle("dark", isDarkStored);
+    const theme = getPreferredTheme();
+    setIsDark(theme === "dark");
+    setIsSpanish(document.documentElement.lang === "es");
+    document.documentElement.classList.toggle("dark", theme === "dark");
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    localStorage.setItem("theme", newTheme ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", newTheme);
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    localStorage.setItem("theme", nextDark ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", nextDark);
   };
+
+  const label = isSpanish
+    ? isDark
+      ? "Cambiar a modo claro"
+      : "Cambiar a modo oscuro"
+    : isDark
+      ? "Switch to light mode"
+      : "Switch to dark mode";
 
   return (
     <motion.button
-      whileHover={{ scale: 1.1, rotate: 360 }}
-      whileTap={{ scale: 0.9 }}
+      type="button"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
       onClick={toggleTheme}
-      className="p-2 rounded-full bg-slate-200 dark:bg-slate-700"
-      aria-label="Toggle theme"
+      className="rounded-full bg-slate-200 p-2 dark:bg-slate-700"
+      aria-label={label}
       aria-pressed={isDark}
     >
       {isDark ? (
         <svg
-          className="w-5 h-5 text-yellow-500"
+          className="h-5 w-5 text-yellow-500"
           fill="currentColor"
           viewBox="0 0 20 20"
           aria-hidden="true"
@@ -41,7 +60,7 @@ export default function ThemeToggle() {
         </svg>
       ) : (
         <svg
-          className="w-5 h-5 text-slate-800"
+          className="h-5 w-5 text-slate-800"
           fill="currentColor"
           viewBox="0 0 20 20"
           aria-hidden="true"
