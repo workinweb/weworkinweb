@@ -6,6 +6,7 @@
   html {
     font-family: "Inter", system-ui, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     @apply bg-[hsl(var(--background))];
   }
 
@@ -74,7 +75,7 @@
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-600 dark:outline-blue-400;
+    @apply outline-2 outline-offset-2 outline-orange-500 dark:outline-orange-400;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -102,7 +103,11 @@
 }
 
 .section-title {
-  @apply text-5xl md:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-500 dark:from-orange-400 dark:to-amber-400;
+  @apply text-3xl md:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-500 dark:from-orange-400 dark:to-amber-400;
+}
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[1100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:shadow-lg dark:focus:bg-slate-900 dark:focus:text-white;
 }
 
 .button-primary {

@@ -45,10 +45,10 @@ const liveDomain = new URL(story.href).hostname.replace(/^www\./, "");
 <Layout title={`${name} | WorkInWeb`} description={description} image={story.src} lang={lang}>
   <Navbar client:only="react" />
 
-  <main class="bg-white dark:bg-slate-950">
+  <main id="main" class="bg-white dark:bg-slate-950">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-24">
       <a
-        href={`/${lang}#success-stories`}
+        href={`/${lang}/#success-stories`}
         class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-orange-500 dark:hover:text-orange-400 transition-colors mb-10"
       >
         <ArrowLeft className="w-4 h-4" />

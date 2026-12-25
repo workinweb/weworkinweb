@@ -1,5 +1,5 @@
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 interface LottieReactProps {
   src: string;
@@ -18,12 +18,22 @@ function LottieReact({
   speed = 1,
   style,
 }: LottieReactProps) {
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
   return (
     <DotLottieReact
       src={src}
       className={className}
-      autoplay={autoplay}
-      loop={loop}
+      autoplay={autoplay && !reduceMotion}
+      loop={loop && !reduceMotion}
       speed={speed}
       style={style}
     />

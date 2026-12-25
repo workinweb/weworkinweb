@@ -35,7 +35,10 @@ export const LanguageSelector = ({
       .split("/")
       .slice(2)
       .join("/");
-    window.location.href = `/${lang}/${currentPathWithoutLang}`;
+    const nextPath = currentPathWithoutLang
+      ? `/${lang}/${currentPathWithoutLang}`
+      : `/${lang}`;
+    window.location.href = `${nextPath}${window.location.hash}`;
   };
 
   useEffect(() => {

@@ -35,7 +35,7 @@ export default function SuccessStories({ lang }: { lang: "en" | "es" }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {stories.map((item, index) => (
             <div
               key={`${item.name}-${index}`}
@@ -46,15 +46,15 @@ export default function SuccessStories({ lang }: { lang: "en" | "es" }) {
                 aria-label={`${item.name} - ${item.designation}`}
                 className="block h-full"
               >
-                <div className="relative overflow-hidden bg-white dark:bg-slate-900 flex items-center justify-center">
+                <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-white dark:bg-slate-900">
                   <img
                     src={item.src}
                     alt={item.name}
                     width={600}
-                    height={600}
+                    height={375}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain"
+                    className="h-full w-full object-contain"
                     style={{ viewTransitionName: `success-image-${item.slug}` }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

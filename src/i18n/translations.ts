@@ -54,20 +54,10 @@ export const translations = {
     "success.thefloridaclinic.name": "The Florida Clinic Aesthetics",
     "success.thefloridaclinic.designation": "Healthcare",
 
-    "success.ez2chart.description":
-      "AI-powered chart SaaS. Describe what you need in plain English, get professional charts, then refine with manual controls—tooltips, legends, grid styles—so anyone can turn data into polished visuals.",
-    "success.ez2chart.name": "Ez2Chart",
-    "success.ez2chart.designation": "SaaS",
-
     "success.kindly-hearts.description":
       "Website for a home care agency supporting individuals and families across Central Florida with kind, compassionate care.",
     "success.kindly-hearts.name": "Kindly Hearts Home Care",
     "success.kindly-hearts.designation": "Home Care Services",
-
-    "success.snappy-kit.description":
-      "Private, in-browser image toolkit—compress, resize, crop, remove backgrounds, and convert without uploads or sign-up.",
-    "success.snappy-kit.name": "Snappy Kit",
-    "success.snappy-kit.designation": "Image Tools SaaS",
 
     "success.project.viewSite": "View Live Site",
     "success.project.backToStories": "Back to Success Stories",
@@ -392,6 +382,7 @@ export const translations = {
       "Preview Your Future Online Presence. Explore our showcase of professional landing page designs to envision how your business could look online",
 
     "showcase.search.placeholder": "Search templates...",
+    "showcase.empty": "No templates match that search.",
     "showcase.category.all": "All",
 
     "showcase.template.view": "View Live Site",
@@ -457,20 +448,10 @@ export const translations = {
     "success.thefloridaclinic.name": "The Florida Clinic Aesthetics",
     "success.thefloridaclinic.designation": "Salud",
 
-    "success.ez2chart.description":
-      "SaaS de gráficos con IA. Describe lo que necesitas en lenguaje natural, obtén gráficos profesionales y afínalos con controles manuales—tooltips, leyendas, estilos de cuadrícula—para que cualquiera pueda convertir datos en visuales pulidos.",
-    "success.ez2chart.name": "Ez2Chart",
-    "success.ez2chart.designation": "SaaS",
-
     "success.kindly-hearts.description":
       "Sitio web para una agencia de cuidado en el hogar que apoya a personas y familias en el centro de Florida con atención amable y compasiva.",
     "success.kindly-hearts.name": "Kindly Hearts Home Care",
     "success.kindly-hearts.designation": "Servicios de Cuidado en el Hogar",
-
-    "success.snappy-kit.description":
-      "Kit de imágenes privado en el navegador: comprime, redimensiona, recorta, quita fondos y convierte sin subidas ni registro.",
-    "success.snappy-kit.name": "Snappy Kit",
-    "success.snappy-kit.designation": "SaaS de Edición de Imágenes",
 
     "success.project.viewSite": "Ver Sitio en Vivo",
     "success.project.backToStories": "Volver a Historias de Éxito",
@@ -796,6 +777,7 @@ export const translations = {
       "Vislumbra tu futura presencia en línea. Explora nuestra muestra de diseños de landing para imaginar cómo podría verse tu negocio online.",
 
     "showcase.search.placeholder": "Buscar plantillas...",
+    "showcase.empty": "Ninguna plantilla coincide con esa búsqueda.",
     "showcase.category.all": "Todos",
 
     "showcase.template.view": "Ver Sitio en Vivo",
