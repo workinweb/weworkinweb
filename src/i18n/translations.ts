@@ -39,10 +39,6 @@ export const translations = {
 
     "success.title": "Success Stories",
     "success.subtitle": "Real results shared by clients we've helped",
-    "success.galloexpress.description":
-      "E-commerce website for commercial goods and handling logistics of the business.",
-    "success.galloexpress.name": "Gallo Express",
-    "success.galloexpress.designation": "Logistics & Delivery",
 
     "success.evanhomecare.description":
       "Website for an agency providing services for people with disabilities, designed to be clear, welcoming, and easy to navigate.",
@@ -75,7 +71,7 @@ export const translations = {
       "Layouts you can react to. We adjust typography, colors, and structure until it feels right.",
     "process.build.title": "We build it in-house",
     "process.build.description":
-      "Astro and React—fast pages, clean markup. Same stack and crew behind Evan Home Care and Gallo Express.",
+      "Astro and React—fast pages, clean markup. Same stack and crew behind Evan Home Care.",
     "process.ship.title": "Launch, then stick around",
     "process.ship.description":
       "We handle deploy, hosting, and the basics like analytics. Need a tweak next month? Same team.",
@@ -435,10 +431,6 @@ export const translations = {
     "success.title": "Historias de Éxito",
     "success.subtitle":
       "Resultados reales compartidos por clientes a los que hemos ayudado",
-    "success.galloexpress.description":
-      "Sitio de comercio electrónico para bienes comerciales y gestión logística del negocio.",
-    "success.galloexpress.name": "Gallo Express",
-    "success.galloexpress.designation": "Logística y Entregas",
     "success.evanhomecare.description":
       "Sitio web para una agencia que brinda servicios a personas con discapacidad, diseñado para ser claro, acogedor y fácil de navegar.",
     "success.evanhomecare.name": "Evan Home Care",
@@ -469,7 +461,7 @@ export const translations = {
       "Maquetas que puedes revisar y opinar. Ajustamos tipografía, colores y estructura hasta que te convenza.",
     "process.build.title": "Lo construimos nosotros",
     "process.build.description":
-      "Astro y React—páginas rápidas, código limpio. El mismo stack y equipo de Evan Home Care y Gallo Express.",
+      "Astro y React—páginas rápidas, código limpio. El mismo stack y equipo de Evan Home Care.",
     "process.ship.title": "Lanzamos y seguimos ahí",
     "process.ship.description":
       "Deploy, hosting y lo básico como analytics. ¿Un cambio el mes que viene? El mismo equipo.",
