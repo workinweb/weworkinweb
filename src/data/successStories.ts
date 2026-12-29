@@ -1,10 +1,5 @@
 export const successStories = [
   {
-    slug: "galloexpress",
-    src: "/success-stories/galloexpress.png",
-    href: "https://www.galloexpress.com/",
-  },
-  {
     slug: "evanhomecare",
     src: "/success-stories/evanhomecare.png",
     href: "https://www.evanhomecare.com/",
